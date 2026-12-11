@@ -1,22 +1,26 @@
 import type { Project } from "@/types";
 
-/**
- * No real projects have been supplied yet. Add entries here (image in /public/images,
- * githubUrl, liveUrl) and remove `placeholder` — the showcase renders them automatically.
- */
+/** Real projects only. Add `image` (in /public/images), `githubUrl` or `technologies` when available. */
 export const projects: Project[] = [
   {
-    id: "slot-1",
-    title: "Project slot 01",
-    description: "Placeholder — add a real project with screenshot, description, technologies, GitHub and live links.",
-    technologies: [],
-    placeholder: true,
+    id: "welcome-to-hvac",
+    title: "Welcome to HVAC",
+    area: "hvac",
+    kicker: "Project — HVAC knowledge & learning resources",
+    description:
+      "A project focused on HVAC knowledge, technical documentation, and learning resources. It is intended to bring HVAC-related topics, explanations, guides, and useful information together in one place.",
+    liveUrl: "https://welcometohvac.com",
+    domain: "welcometohvac.com",
   },
   {
-    id: "slot-2",
-    title: "Project slot 02",
-    description: "Placeholder — reserved for a second project.",
-    technologies: [],
-    placeholder: true,
+    id: "juncify-store",
+    title: "Juncify Store",
+    area: "software",
+    kicker: "Project — online clothing store",
+    description: "An online clothing store and e-commerce project.",
+    liveUrl: "https://store.juncify.com",
+    domain: "store.juncify.com",
   },
 ];
+
+export const projectById = (id: string) => projects.find((p) => p.id === id)!;

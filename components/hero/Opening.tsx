@@ -8,6 +8,8 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useScrollTimeline } from "@/hooks/useScrollTimeline";
 import { scrollState } from "@/hooks/useScrollY";
 import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
+import { useWeather } from "@/components/weather/WeatherProvider";
+import { WeatherReadout } from "@/components/weather/WeatherReadout";
 import { HeroFallback } from "./HeroFallback";
 
 const OpeningScene = dynamic(() => import("./OpeningScene"), { ssr: false, loading: () => <HeroFallback loading /> });
@@ -27,6 +29,7 @@ export function Opening() {
   const outer = useRef<HTMLElement>(null);
   const webgl = useWebGL();
   const reduced = usePrefersReducedMotion();
+  const { data } = useWeather();
   const [stageRef, inView] = useInView<HTMLDivElement>("0px");
   const onProgress = useCallback((p: number) => { scrollState.progress = p; }, []);
   useScrollTimeline(outer, build, !reduced, onProgress);
@@ -35,7 +38,7 @@ export function Opening() {
     <section id="top" ref={outer} aria-labelledby="opening-title" className={`relative ${reduced ? "" : "h-[230svh] md:h-[260svh]"}`}>
       <div ref={stageRef} className={`${reduced ? "relative min-h-svh" : "sticky top-0 h-svh"} overflow-hidden bg-asphalt`}>
         <div className="absolute inset-0">
-          {webgl ? <OpeningScene active={inView} reduced={reduced} /> : webgl === false ? <HeroFallback /> : <HeroFallback loading />}
+          {webgl ? <OpeningScene active={inView} reduced={reduced} weather={data?.kind ?? null} /> : webgl === false ? <HeroFallback /> : <HeroFallback loading />}
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,#15191b_100%)]" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-asphalt via-asphalt/60 to-transparent" />
@@ -46,9 +49,7 @@ export function Opening() {
               <p className="font-display text-xl uppercase tracking-[0.08em]">{profile.nameUpper}</p>
               <TechnicalLabel className="mt-1 block">Digital Field Journal / 2026</TechnicalLabel>
             </div>
-            <TechnicalLabel className="hidden text-right md:block">
-              Software ⇄ Systems<br />Ontario, Canada
-            </TechnicalLabel>
+            <WeatherReadout />
           </div>
 
           <div>

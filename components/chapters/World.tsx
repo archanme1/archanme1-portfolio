@@ -1,12 +1,12 @@
 "use client";
 import { useRef } from "react";
-import { themes } from "@/data/profile";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useScrollTimeline } from "@/hooks/useScrollTimeline";
 import { Skyline, NearRoof } from "@/components/scene/CityLayers";
-import { RainCanvas } from "@/components/scene/RainCanvas";
+import { WeatherCanvas } from "@/components/scene/WeatherCanvas";
+import { useWeather } from "@/components/weather/WeatherProvider";
+import { WeatherReadout } from "@/components/weather/WeatherReadout";
 import { ChapterMark } from "@/components/ui/ChapterMark";
-import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
 
 // Layers are wider than the viewport; each drifts at its own rate (parallax depth).
 function build(tl: gsap.core.Timeline) {
@@ -15,33 +15,19 @@ function build(tl: gsap.core.Timeline) {
     .fromTo(".w-near", { xPercent: 0, yPercent: 0 }, { xPercent: -40, yPercent: 8 }, 0)
     .fromTo(".w-lamp", { xPercent: 0, opacity: 0.35 }, { xPercent: -120, opacity: 0.9 }, 0)
     .fromTo(".w-sky", { yPercent: 0 }, { yPercent: -8 }, 0)
-    // beat 1: the thesis
-    .fromTo(".w-b0", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.07, ease: "power2.out" }, 0.02)
-    .to(".w-b0", { autoAlpha: 0, y: -50, duration: 0.07, ease: "power2.in" }, 0.24)
-    // beats 2–4: the three worlds
-    .fromTo(".w-b1", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0.3)
-    .fromTo(".w-b1 .wi", { yPercent: 105 }, { yPercent: 0, duration: 0.07, stagger: 0.025, ease: "power3.out" }, 0.3)
-    .to(".w-b1", { autoAlpha: 0, duration: 0.05 }, 0.5)
-    .fromTo(".w-b2", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0.53)
-    .fromTo(".w-b2 .wi", { yPercent: 105 }, { yPercent: 0, duration: 0.07, stagger: 0.025, ease: "power3.out" }, 0.53)
-    .to(".w-b2", { autoAlpha: 0, duration: 0.05 }, 0.73)
-    .fromTo(".w-b3", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0.76)
-    .fromTo(".w-b3 .wi", { yPercent: 105 }, { yPercent: 0, duration: 0.07, stagger: 0.025, ease: "power3.out" }, 0.76);
+    .fromTo(".w-a", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out" }, 0.02)
+    .fromTo(".w-b", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out" }, 0.34);
 }
-
-const placement = [
-  "left-[2vw] top-[16svh] items-start text-left",
-  "right-[2vw] top-[22svh] items-end text-right",
-  "left-[2vw] top-[14svh] items-start text-left",
-] as const;
 
 export function World() {
   const outer = useRef<HTMLElement>(null);
   const reduce = usePrefersReducedMotion();
+  const { data } = useWeather();
+  const kind = data?.kind ?? null;
   useScrollTimeline(outer, build, !reduce);
 
   return (
-    <section id="world" ref={outer} aria-labelledby="world-title" className={`relative ${reduce ? "" : "h-[300svh] md:h-[340svh]"}`}>
+    <section id="world" ref={outer} aria-labelledby="world-title" className={`relative ${reduce ? "" : "h-[240svh] md:h-[260svh]"}`}>
       <div className={`${reduce ? "relative min-h-svh" : "sticky top-0 h-svh"} overflow-hidden bg-asphalt`}>
         {/* sky + haze */}
         <div aria-hidden className="w-sky absolute -inset-x-0 -top-[10%] h-[120%] bg-gradient-to-b from-[#0f1213] via-[#1b2124] to-[#2d3538]" />
@@ -60,31 +46,27 @@ export function World() {
         </div>
         {/* sodium streetlamp glow drifting through the foreground */}
         <div aria-hidden className="w-lamp lamp absolute bottom-[6%] left-[88%] h-[50vmin] w-[50vmin] rounded-full bg-[radial-gradient(circle,rgba(195,139,83,0.5),transparent_65%)]" />
-        <RainCanvas density={160} className="absolute inset-0 h-full w-full" />
+
+        {/* live weather: precipitation / fog follow the visitor's actual conditions */}
+        <div aria-hidden className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#8a9490]/45 via-[#6d7774]/30 to-[#4a5456]/10 transition-opacity duration-[1800ms] ${kind === "fog" ? "opacity-100" : "opacity-0"}`} />
+        <div aria-hidden className={`pointer-events-none absolute inset-0 bg-[#15191b]/25 transition-opacity duration-[1800ms] ${kind === "cloudy" ? "opacity-100" : "opacity-0"}`} />
+        <WeatherCanvas kind={kind} className="absolute inset-0 h-full w-full" />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#15191b_110%)]" />
 
+        <WeatherReadout className="pointer-events-none absolute bottom-24 right-[clamp(20px,4.5vw,80px)] z-10" />
+
         {/* type */}
-        <div className={`absolute inset-0 ${reduce ? "static flex flex-col gap-16 py-28" : ""}`}>
-          <div className={`wrap ${reduce ? "" : "absolute inset-x-0 top-[18svh]"} w-b0`}>
+        <div className={reduce ? "wrap relative space-y-12 py-28" : "wrap absolute inset-x-0 top-[17svh]"}>
+          <div className="w-a">
             <ChapterMark id="world" className="mb-6" />
-            <h2 id="world-title" className="display title max-w-[15ch] text-paper">
-              I&apos;ve always been interested in understanding how things work.
-            </h2>
+            <h2 id="world-title" className="display title max-w-[14ch]">I work primarily in HVAC.</h2>
+            <p className="mt-6 max-w-xl text-xl text-paper md:text-2xl">
+              Installing, understanding, and troubleshooting residential heating and cooling systems.
+            </p>
           </div>
-          {themes.map((t, i) => (
-            <div key={t.id} className={`w-b${i + 1} ${reduce ? "wrap" : `absolute flex flex-col ${placement[i]}`}`}>
-              <p className="display mega !text-[clamp(3.6rem,17vw,17rem)] leading-[0.84]">
-                {t.word.map((w, k) => (
-                  <span key={w} className="block overflow-hidden pb-[0.03em]">
-                    <span className={`wi block ${k === 1 ? "outline" : ""} ${i === 1 && k === 0 ? "text-amber" : ""}`}>{w}</span>
-                  </span>
-                ))}
-              </p>
-              <TechnicalLabel className="mt-4 max-w-xs normal-case !tracking-[0.06em]">
-                0{i + 1} — {t.text}
-              </TechnicalLabel>
-            </div>
-          ))}
+          <p className={`w-b max-w-lg text-lg text-fog md:text-xl ${reduce ? "" : "mt-12"}`}>
+            I also have a background in software development, where I built applications and worked with modern web technologies.
+          </p>
         </div>
       </div>
     </section>

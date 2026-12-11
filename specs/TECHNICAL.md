@@ -24,3 +24,9 @@ Computed at render from `issued`/`expires` (YYYY-MM) vs current date: `active` |
 
 ## Deployment
 Static-friendly; deploy to Vercel or any Node host. No env required.
+
+## Weather (v3)
+- `GET /api/weather?lat&lon` (app/api/weather/route.ts): server-side proxy to Open-Meteo (free, **no API key**). Validates and rounds coordinates to 2 decimals, caches upstream 10 min (`next.revalidate`), returns `{kind,label,tempC,isDay}`; 400 on bad input, 502 on upstream failure. If a keyed provider is ever used, the key lives in a server env var here — never in client code.
+- `WeatherProvider` (client context): loads the default location (Cambridge, ON) immediately, then asks the browser for geolocation **once** on first visit (skipped if the Permissions API says denied). Result is remembered in `localStorage` (`ah.geo.v1`): coordinates 24 h, refusal 24 h. A declined visitor sees Cambridge and a manual "Use my location" link; never re-prompted automatically.
+- Kinds: clear, cloudy, fog, drizzle, rain, thunder, snow (WMO codes mapped in `lib/weather.ts`). Effects: 2D `WeatherCanvas` in The World (rain/drizzle/snow/thunder + lightning flash; fog and overcast tint layers; none for clear) and the same kinds in the 3D opening (streak count/speed/length, scene fog density). Errors show "Weather unavailable" with no precipitation.
+- Reduced motion: no particles or lightning.

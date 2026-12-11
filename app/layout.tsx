@@ -9,7 +9,7 @@ const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 
 const title = "Archan Bhatta — After Hours: Digital Field Journal";
 const description =
-  "Computer Science graduate, full-stack developer and TSSA-certified Gas Technician 2. Exploring the systems behind things.";
+  "Residential HVAC professional and TSSA-certified Gas Technician 2 in Ontario, Canada, with a background in software development.";
 
 export const metadata: Metadata = {
   metadataBase: profile.siteUrl ? new URL(profile.siteUrl) : undefined,

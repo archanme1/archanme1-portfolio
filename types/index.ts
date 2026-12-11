@@ -51,12 +51,16 @@ export interface SkillGroup {
 export interface Project {
   id: string;
   title: string;
+  /** which chapter presents it: HVAC (primary) or software (secondary) */
+  area: "hvac" | "software";
+  kicker: string;
   description: string;
-  technologies: string[];
+  liveUrl: string;
+  /** hostname shown in the link, e.g. welcometohvac.com */
+  domain: string;
+  technologies?: string[];
   image?: string;
   githubUrl?: string;
-  liveUrl?: string;
-  placeholder?: boolean;
 }
 
 export interface HvacPart {

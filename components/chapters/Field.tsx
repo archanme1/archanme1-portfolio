@@ -7,6 +7,8 @@ import { ChapterMark } from "@/components/ui/ChapterMark";
 import { Reveal } from "@/components/ui/Reveal";
 import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
 import { WorkLog } from "@/components/journey/WorkLog";
+import { FeaturedProject } from "@/components/ui/ProjectLink";
+import { projectById } from "@/data/projects";
 import { HVACFallback } from "@/components/hvac/HVACFallback";
 import { HVACComponentPanel } from "@/components/hvac/HVACComponentPanel";
 import { RefrigerationDiagram } from "@/components/hvac/RefrigerationDiagram";
@@ -20,6 +22,15 @@ const HVACScene = dynamic(() => import("@/components/hvac/HVACScene"), {
 });
 
 const fieldEntries = experience.filter((e) => e.discipline === "hvac");
+
+const focus = [
+  "Residential HVAC installation and service",
+  "Heat pumps and air conditioning",
+  "Gas and electric furnaces",
+  "Thermostats and HVAC controls",
+  "Troubleshooting and understanding HVAC equipment",
+  "Practical, hands-on field experience",
+];
 
 export function Field() {
   const [selected, setSelected] = useState<string | null>(null);
@@ -37,8 +48,27 @@ export function Field() {
           Understanding systems <span className="outline">beyond</span> the screen.
         </h2>
 
+        {/* primary focus */}
+        <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <p className="text-xl leading-relaxed text-paper md:text-2xl">
+              Residential HVAC is my main work: installing, servicing and troubleshooting the equipment that keeps a home comfortable.
+            </p>
+          </Reveal>
+          <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
+            <ul className="border-t border-oxide">
+              {focus.map((f, i) => (
+                <li key={f} className="flex gap-4 border-b border-oxide py-3.5 text-lg">
+                  <span className="mono-label w-8 shrink-0 pt-1.5 !text-amber !opacity-100">{String(i + 1).padStart(2, "0")}</span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+
         {/* exploded view + spec sheet */}
-        <div className="mt-16 grid gap-6 md:mt-24 lg:grid-cols-12">
+        <div className="mt-24 grid gap-6 md:mt-32 lg:grid-cols-12">
           <Reveal className="lg:col-span-8">
             <figure>
               <div ref={ref} className="relative aspect-[4/3] w-full overflow-hidden border border-oxide bg-charcoal md:aspect-[16/11]">
@@ -107,7 +137,11 @@ export function Field() {
           </Reveal>
         </div>
 
-        <Reveal className="mt-24">
+        <Reveal className="mt-28 md:mt-36">
+          <FeaturedProject project={projectById("welcome-to-hvac")} />
+        </Reveal>
+
+        <Reveal className="mt-16">
           <WorkLog title="Field experience — Amin Trades and Services" entries={fieldEntries} />
         </Reveal>
       </div>

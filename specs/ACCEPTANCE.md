@@ -15,3 +15,10 @@
 - [ ] AC-14 No console errors on load (headless check).
 - [ ] AC-15 SEO: metadata, OG/Twitter, sitemap, robots, JSON-LD Person, icon.
 - [ ] AC-16 Content matches CONTENT.md.
+
+## v3
+- [x] AC-20 Weather: visitor geolocation (once, remembered), default Cambridge ON on decline/unavailable, readout shows place/temp/condition, effects match kind (no always-rain), graceful loading/error, no keys in client.
+- [x] AC-21 Chapter 01 shows only the two plain HVAC/software statements; no Digital/Physical/Real-world words, no pipeline, no phases.
+- [x] AC-22 HVAC is visually primary (Field before Software, larger); software secondary.
+- [x] AC-23 Welcome to HVAC (featured, Field) and Juncify Store (secondary, Software) link to the real sites in new tabs with rel noopener.
+- [x] AC-24 Opening copy states HVAC professional in Ontario with software background.

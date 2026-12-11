@@ -19,6 +19,9 @@ npm run typecheck && npm run lint && npm run build
 | Tech words (+ where used), field skills, HVAC parts | `data/skills.ts` |
 | Projects (remove `placeholder`, add image/GitHub/live URLs) | `data/projects.ts` |
 
+## Weather
+The page shows the visitor's real conditions (browser location, asked once; defaults to Cambridge, ON). Data comes from Open-Meteo via `app/api/weather` — no API key needed. See `specs/TECHNICAL.md`.
+
 ## Assets to add
 - `public/downloads/Archan-Bhatta-Resume.pdf` — the Download resume button enables itself when the file exists (checked at build time).
 - Optional: project screenshots in `public/images/`, set `NEXT_PUBLIC_SITE_URL` for canonical URL, sitemap, JSON-LD `url`.

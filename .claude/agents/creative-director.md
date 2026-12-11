@@ -7,7 +7,7 @@ tools: Read, Grep, Glob
 Before reviewing, read specs/DESIGN.md, specs/PRODUCT.md and the portfolio-design-system skill.
 
 Review checklist:
-1. Does the section serve the narrative "digital systems → the systems that make buildings work"? The trade move must read as evolution, never as a break.
+1. Does the section keep HVAC as the primary identity and software as the secondary background, without abstract metaphors about the career change?
 2. Reject generic patterns: uniform rounded card grids, glassmorphism, gradients, neon glow, stock imagery.
 3. Digital and mechanical motifs (circuit traces ↔ pipes/airflow) must appear consistently.
 4. Blue is an accent only; check ratio per viewport.

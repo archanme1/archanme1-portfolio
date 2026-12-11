@@ -47,7 +47,7 @@ export function Navigation({ resumeAvailable }: { resumeAvailable: boolean }) {
           </a>
           <div className="flex items-center gap-5">
             <span className="hidden font-mono text-[0.7rem] uppercase tracking-[0.16em] opacity-70 md:inline" aria-live="polite">
-              CH {current.no} / 08 — {current.title}
+              CH {current.no} / {String(chapters.length - 1).padStart(2, "0")} — {current.title}
             </span>
             <button
               type="button"

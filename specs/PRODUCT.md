@@ -4,7 +4,7 @@
 A static, data-driven portfolio that reads as an independent digital art project while credibly serving two audiences: **software recruiters** and **HVAC / gas-trade employers**.
 
 ## Central narrative
-"From building digital systems to understanding the systems that make buildings work." The move from software into the trades is presented as technical evolution, curiosity and practical problem-solving — never as a break or failure.
+HVAC first. Archan is a residential HVAC professional in Ontario (TSSA-certified Gas Technician 2) with a prior career as a frontend/full-stack developer who still builds digital projects. The site states this plainly and does **not** explain the move between the two through metaphors, pipelines or phases.
 
 ## Audience
 1. Software hiring managers (React/Next/Node/AWS roles).
@@ -33,5 +33,11 @@ A static, data-driven portfolio that reads as an independent digital art project
 No backend, database, CMS, fake projects, fake metrics, fake logos, installation/repair instructions.
 
 
-## v2 chapter structure
-Opening → The World → The Transition → The Digital World → The Field → Education → Credentials → About → Contact. Headline: "NOT BUILT TO STAY IN ONE LANE." Tagline: "Exploring the systems behind things." Content rules in CONTENT.md unchanged. (Source brief was truncated after Chapter 03; later chapters follow the original content spec.)
+## Hierarchy (v3 — HVAC-first)
+**Primary:** residential HVAC installation and service, heat pumps and A/C, gas and electric furnaces, thermostats/controls, troubleshooting, hands-on field work, and the *Welcome to HVAC* project (featured).
+**Secondary:** software (frontend/full-stack, React/Next/JS/Node), shown smaller as background, plus the *Juncify Store* project as a single quiet link.
+Communicated in the first moments: Opening copy + weather/location line ("Ontario, Canada") + CH 01 statement.
+
+## Chapter structure (v3)
+00 Opening · 01 The World (two plain statements over the parallax city; live weather) · 02 The Field (HVAC focus list, exploded view, capability schedule, **Welcome to HVAC**, field log) · 03 The Digital World (secondary: tech composition, software log, Juncify) · 04 Education · 05 Credentials · 06 About · 07 Contact.
+Removed in v3: the Transition chapter (circuit→pipe, Phase A/B/C), the DIGITAL / PHYSICAL / REAL-WORLD word beats, and abstract "digital ↔ physical" copy.

@@ -22,3 +22,9 @@
 - [x] Nav/index overlay, cursor
 - [x] QA: typecheck, lint, build, headless Chrome (desktop+mobile, reduced motion, WebGL off)
 - Notes: imagery is procedural (no photography supplied); Lighthouse not run; source brief truncated after Chapter 03.
+
+## v3 refinement (HVAC-first, weather, projects)
+- [x] Live weather (route, provider, readout, canvas + 3D effects)
+- [x] Chapter 01 simplified; Transition chapter removed
+- [x] HVAC primary / software secondary; projects added
+- [x] Specs/README updated; tests: weather matrix, links, removed content, mobile

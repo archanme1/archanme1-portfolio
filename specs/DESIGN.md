@@ -11,7 +11,9 @@ Credentials chapter inverts to paper-on-asphalt for contrast. No electric blue, 
 Anton (display, uppercase, tight) · Manrope (body) · IBM Plex Mono (annotations, dates, labels). Hierarchy: mega (opening/word beats, may bleed off-container) → chapter titles (clamp ~3–9vw) → body 16–20px → mono 11–12px metadata. Not every heading is huge.
 
 ## Chapters
-00 Opening (sticky 3D dolly) · 01 The World (layered parallax city, word beats) · 02 The Transition (circuit → copper pipe → airflow → blueprint, scrubbed) · 03 The Digital World (typographic stack composition + floating windows + expandable software work log) · 04 The Field (exploded HVAC scene, spec sheet, capability index, expandable field log) · 05 Education · 06 Credentials (paper index cards) · 07 About · 08 Contact + footer.
+00 Opening (sticky 3D dolly) · 01 The World (layered parallax city, two plain statements, live weather) · 02 The Field (**primary**: HVAC focus list, exploded HVAC scene, capability index, featured *Welcome to HVAC* link, field log) · 03 The Digital World (**secondary**: smaller typographic stack, software log, quiet Juncify link) · 04 Education · 05 Credentials (paper index cards) · 06 About · 07 Contact + footer.
+
+Visual weight rule: HVAC gets the larger type, the 3D scene and the featured project; software is one tier smaller (shorter composition, smaller headline, one-line project).
 
 ## Motion rules
 - Sticky stage (`position: sticky` in a tall container) + GSAP ScrollTrigger scrub = pinned sequences. Native scrolling is never intercepted (no Lenis, no wheel hijack).

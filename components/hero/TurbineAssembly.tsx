@@ -4,6 +4,15 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { mulberry32 } from "@/lib/prng";
 import { scrollState } from "@/hooks/useScrollY";
+import type { WeatherKind } from "@/lib/weather";
+
+// precipitation look per weather kind: share of streaks drawn, fall speed, streak length, opacity, sideways sway
+const PRECIP: Partial<Record<WeatherKind, { n: number; v: number; len: number; a: number; sway: number }>> = {
+  rain: { n: 320, v: 1, len: 0.42, a: 0.22, sway: 0 },
+  thunder: { n: 320, v: 1.4, len: 0.5, a: 0.3, sway: 0 },
+  drizzle: { n: 120, v: 0.6, len: 0.2, a: 0.16, sway: 0 },
+  snow: { n: 200, v: 0.14, len: 0.035, a: 0.7, sway: 1 },
+};
 
 const BLADES = 13;
 const RAIN = 320;
@@ -53,7 +62,7 @@ const RAIN_BASE = (() => {
   return a;
 })();
 
-export function TurbineAssembly({ animate }: { animate: boolean }) {
+export function TurbineAssembly({ animate, weather }: { animate: boolean; weather: WeatherKind | null }) {
   const rotor = useRef<THREE.Group>(null);
   const rings = useRef<THREE.Group>(null);
   const plate = useRef<THREE.Group>(null);
@@ -107,17 +116,21 @@ export function TurbineAssembly({ animate }: { animate: boolean }) {
         c.rotation.z += dt * (0.05 + i * 0.03) * (i % 2 ? -1 : 1);
       });
     }
-    // rain streaks
-    const ra = rain.current?.geometry.getAttribute("position");
-    if (ra) {
+    // precipitation follows the visitor's real weather (none for clear / cloudy / fog)
+    const pr = weather ? PRECIP[weather] : undefined;
+    const geo = rain.current?.geometry;
+    const ra = geo?.getAttribute("position");
+    if (geo) geo.setDrawRange(0, (pr?.n ?? 0) * 2);
+    if (ra && pr) {
       const arr = ra.array as Float32Array;
-      for (let i = 0; i < RAIN; i++) {
-        let y = RAIN_BASE[i * 4 + 1] - ((state.clock.elapsedTime * RAIN_BASE[i * 4 + 3]) % 14);
+      const t = state.clock.elapsedTime;
+      for (let i = 0; i < pr.n; i++) {
+        let y = RAIN_BASE[i * 4 + 1] - ((t * RAIN_BASE[i * 4 + 3] * pr.v) % 14);
         if (y < -7) y += 14;
-        const x = RAIN_BASE[i * 4] - y * 0.04;
+        const x = RAIN_BASE[i * 4] - y * 0.04 * (1 - pr.sway) + Math.sin(t * 0.6 + i) * 0.25 * pr.sway;
         const zz = RAIN_BASE[i * 4 + 2];
         arr[i * 6] = x; arr[i * 6 + 1] = y; arr[i * 6 + 2] = zz;
-        arr[i * 6 + 3] = x - 0.015; arr[i * 6 + 4] = y + 0.42; arr[i * 6 + 5] = zz;
+        arr[i * 6 + 3] = x - 0.015 * (1 - pr.sway); arr[i * 6 + 4] = y + pr.len; arr[i * 6 + 5] = zz;
       }
       ra.needsUpdate = true;
     }

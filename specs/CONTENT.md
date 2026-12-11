@@ -1,7 +1,7 @@
 # CONTENT (verified source of truth — supplied by Archan Bhatta)
 
 Contact: archanme1@gmail.com · +1 (647) 870-5029 · https://www.linkedin.com/in/archanme1/
-Positioning: Computer Science graduate. Full-stack developer. TSSA-certified Gas Technician 2.
+Positioning (v3): residential HVAC professional in Ontario, Canada (TSSA-certified Gas Technician 2) with a background in software development. HVAC is primary; software is secondary.
 Note: the supplied PDF resume was **not** present in the repo; content below is from the brief. `public/downloads/` awaits `Archan-Bhatta-Resume.pdf` — the resume button is disabled-with-note until the file exists.
 
 ## Experience
@@ -34,7 +34,12 @@ Note: the supplied PDF resume was **not** present in the repo; content below is 
 HVAC systems · Gas piping & venting · Refrigeration & electrical · Sheet metal & insulation · Tools & diagnostics (see `data/skills.ts`). Exactly the bullets in the brief; nothing added.
 
 ## Software stack
-Frontend / Backend / Infrastructure lists exactly as in the brief. Projects: none supplied — showcase renders clearly-labelled placeholder slots only.
+Frontend / Backend / Infrastructure lists exactly as in the brief. Projects (real, supplied): **Welcome to HVAC** — https://welcometohvac.com — HVAC knowledge, technical documentation and learning resources (featured in The Field). **Juncify Store** — https://store.juncify.com — online clothing store / e-commerce project (secondary, in The Digital World). No screenshots or stats are invented.
 
 ## Rules
 No invented models, outcomes, metrics, logos, repos, URLs, or endorsements. Training ≠ experience. Do not merge roles.
+
+## Chapter 01 copy (v3)
+"I work primarily in HVAC. Installing, understanding, and troubleshooting residential heating and cooling systems." / "I also have a background in software development, where I built applications and worked with modern web technologies."
+Footer: "Residential HVAC. Software. Continuous learning."
+Resume PDF note (v1) superseded: `public/downloads/Archan-Bhatta-Resume.pdf` is now present. Its Amin Trades entry is a single "HVAC Technician (Full-Time)" role; the site keeps the more detailed Field Technician / Gas Technician split from the original brief.

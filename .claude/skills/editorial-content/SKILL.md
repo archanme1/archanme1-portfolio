@@ -15,3 +15,6 @@ description: Keep biography, career copy and credentials factually exact and con
 
 **Checklist**
 - [ ] Text diffed against CONTENT.md · [ ] statuses computed, not typed · [ ] no superlatives · [ ] placeholders labelled "Placeholder".
+
+## v3 positioning
+HVAC is primary (residential install/service, heat pumps, A/C, furnaces, thermostats, troubleshooting); software is secondary background. Do not explain the career change with metaphors, pipelines or phases, and do not repeat the background story across chapters. Projects: Welcome to HVAC (featured, HVAC) and Juncify Store (secondary) — real links only.

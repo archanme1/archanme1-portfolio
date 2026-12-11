@@ -6,12 +6,14 @@ import { ChapterMark } from "@/components/ui/ChapterMark";
 import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { WorkLog } from "@/components/journey/WorkLog";
+import { SecondaryProject } from "@/components/ui/ProjectLink";
+import { projectById } from "@/data/projects";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const sizes: Record<TechWord["size"], string> = {
-  xl: "text-[clamp(3.4rem,11vw,10rem)]",
-  lg: "text-[clamp(2.4rem,7vw,6.5rem)]",
-  md: "text-[clamp(1.8rem,4.4vw,4rem)]",
+  xl: "text-[clamp(2.6rem,7.5vw,7rem)]",
+  lg: "text-[clamp(2rem,5vw,4.6rem)]",
+  md: "text-[clamp(1.5rem,3.2vw,2.9rem)]",
   sm: "text-[clamp(1rem,1.7vw,1.6rem)] tracking-[0.04em]",
 };
 
@@ -39,23 +41,23 @@ export function DigitalWorld() {
   };
 
   return (
-    <section id="digital" aria-labelledby="digital-title" className="relative overflow-hidden bg-charcoal py-24 md:py-40">
+    <section id="digital" aria-labelledby="digital-title" className="relative overflow-hidden bg-charcoal py-20 md:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#B6B9B3_1px,transparent_1px),linear-gradient(90deg,#B6B9B3_1px,transparent_1px)] [background-size:32px_32px]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 h-40 bg-gradient-to-b from-transparent via-steel/10 to-transparent [animation:scan_8s_linear_infinite]" />
       <div className="wrap relative">
         <ChapterMark id="digital" className="mb-8" />
-        <h2 id="digital-title" className="display title md:-mr-[10vw] md:max-w-[14ch]">
+        <h2 id="digital-title" className="display sub !text-[clamp(2rem,5.2vw,5rem)] md:max-w-[22ch]">
           Before the field, <span className="text-amber">there was</span> the interface.
         </h2>
         <p className="mt-8 max-w-md text-fog">
-          Frontend, backend and infrastructure work across LIVEWIRE India, Enter Soft Inside and Queen&apos;s College. Select any term to see where it was used.
+          My earlier career: frontend and full-stack development at LIVEWIRE India, Enter Soft Inside and Queen&apos;s College. Select any term to see where it was used.
         </p>
 
         {/* typographic composition */}
         <div
           ref={stage}
           onPointerMove={onMove}
-          className="relative mt-16 min-h-[640px] md:mt-24 md:h-[88svh] md:min-h-[720px]"
+          className="relative mt-12 min-h-[520px] md:mt-16 md:h-[64svh] md:min-h-[540px]"
           style={{ ["--px" as string]: 0, ["--py" as string]: 0 }}
         >
           <FloatingWindow className="left-[38%] top-[8%] w-56 [transform:translate(calc(var(--px)*-24px),calc(var(--py)*-18px))]" lines={[80, 55, 70, 40]} />
@@ -74,7 +76,7 @@ export function DigitalWorld() {
                   <button
                     type="button"
                     aria-pressed={on}
-                    onClick={() => setSel(on ? null : t)}
+                    onClick={() => setSel(t)}
                     onPointerEnter={() => setSel(t)}
                     onFocus={() => setSel(t)}
                     className={`display whitespace-nowrap leading-none transition-colors duration-300 ${sizes[t.size]} ${
@@ -101,8 +103,13 @@ export function DigitalWorld() {
           </p>
         </div>
 
-        <Reveal className="mt-20 md:mt-28">
+        <Reveal className="mt-16 md:mt-20">
           <WorkLog title="Previous work experience — software" entries={softwareEntries} />
+        </Reveal>
+
+        <Reveal className="mt-12">
+          <TechnicalLabel className="mb-2 block">Also building</TechnicalLabel>
+          <SecondaryProject project={projectById("juncify-store")} />
         </Reveal>
       </div>
     </section>

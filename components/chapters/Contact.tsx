@@ -41,7 +41,7 @@ export function Contact() {
             </ul>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col items-start justify-end gap-5 lg:col-span-4 lg:col-start-9">
-            <p className="text-fog">Software, field work, or something in between — I&apos;d like to hear about it.</p>
+            <p className="text-fog">HVAC work, a project, or a website — I&apos;d like to hear about it.</p>
             <Button href={`mailto:${profile.email}`}>Let&apos;s connect</Button>
             <Button href={profile.resumeHref} variant="ghost" download disabled={!resume}>Download resume</Button>
             {!resume && <TechnicalLabel>Resume PDF coming soon</TechnicalLabel>}
